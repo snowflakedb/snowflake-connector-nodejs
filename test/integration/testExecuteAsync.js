@@ -29,7 +29,7 @@ describe('ExecuteAsync test', function () {
             sqlText: sqlText,
             asyncExec: true,
             complete: async function (err, stmt) {
-              assert.ok(!err);
+              assert.strictEqual(err, undefined);
               queryId = stmt.getQueryId();
               const status = await connection.getQueryStatus(queryId);
               assert.ok(connection.isStillRunning(status));

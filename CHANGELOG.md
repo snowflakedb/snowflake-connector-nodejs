@@ -2,7 +2,9 @@
 
 ## Upcoming Release
 
-- TBA
+Bugfixes:
+
+- Fixed statement and connection callbacks receiving `null` instead of `undefined` as `err` on success, which contradicted the `SnowflakeError | undefined` TypeScript typing
 
 ## 3.4.1
 

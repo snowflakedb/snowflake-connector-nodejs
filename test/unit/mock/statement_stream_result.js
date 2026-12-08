@@ -95,6 +95,7 @@ function createItCallback(connectionOptions, streamResult, verifyFn) {
             requestId: 'foobar',
             streamResult: streamResult,
             complete: function (err, statement, rows) {
+              assert.strictEqual(err, undefined);
               verifyFn(rows);
               callback();
             },

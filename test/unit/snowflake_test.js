@@ -307,7 +307,7 @@ describe('connection.connect() success', function () {
   it('connect() success', function (done) {
     const connection = snowflake.createConnection(connectionOptions);
     const ret = connection.connect(function (err, conn) {
-      assert.ok(!err, 'there should be no error');
+      assert.strictEqual(err, undefined, 'there should be no error');
       assert.strictEqual(
         conn,
         connection,
@@ -399,7 +399,7 @@ describe('connection.connect() asynchronous errors', function () {
         },
         function (callback) {
           connection.destroy(function (err, conn) {
-            assert.ok(!err, 'there should be no error');
+            assert.strictEqual(err, undefined, 'there should be no error');
             assert.strictEqual(
               conn,
               connection,
@@ -668,7 +668,7 @@ describe('connection.execute() statement successful', function () {
             sqlText: sqlText,
             requestId: requestId,
             complete: function (err, stmt) {
-              assert.ok(!err, 'there should be no error');
+              assert.strictEqual(err, undefined, 'there should be no error');
               assert.strictEqual(
                 stmt,
                 statement,
@@ -716,7 +716,7 @@ describe('connection.execute() statement successful', function () {
               rows.push(row);
             },
             end: function (err, stmt) {
-              assert.ok(!err, 'there should be no error');
+              assert.strictEqual(err, undefined, 'there should be no error');
               assert.strictEqual(
                 stmt,
                 statement,
@@ -1273,7 +1273,7 @@ describe('statement.cancel()', function () {
 
       setTimeout(function () {
         statement.cancel(function (err, stmt) {
-          assert.ok(!err, 'there should be no error');
+          assert.strictEqual(err, undefined, 'there should be no error');
           assert.strictEqual(
             stmt,
             statement,

@@ -2,6 +2,10 @@
 
 ## Upcoming Release
 
+Test:
+
+- Testing copybara
+
 Bugfixes:
 
 - Fixed statement and connection callbacks receiving `null` instead of `undefined` as `err` on success, which contradicted the `SnowflakeError | undefined` TypeScript typing

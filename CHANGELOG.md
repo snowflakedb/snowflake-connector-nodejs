@@ -4,6 +4,7 @@
 
 Bugfixes:
 
+- Fixed `PUT` and `GET` on S3 stages unintentionally using the S3 endpoint from AWS SDK settings (`AWS_USE_FIPS_ENDPOINT`, `AWS_USE_DUALSTACK_ENDPOINT`, `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_S3` and their AWS config file forms) instead of the one Snowflake points to
 - Fixed statement and connection callbacks receiving `null` instead of `undefined` as `err` on success, which contradicted the `SnowflakeError | undefined` TypeScript typing
 
 ## 3.4.1

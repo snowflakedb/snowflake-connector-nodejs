@@ -83,14 +83,14 @@ describe('Oauth Okta Authorization code tests', function () {
     const accessTokenKey = buildCacheKey({
       tokenType: CacheTokenType.OAUTH_ACCESS_TOKEN,
       oauthIdpUrl: oauthTokenRequestUrl,
-      snowflakeHost: connectionOption.host,
+      snowflakeHost: connectionOption.accessUrl,
       username: connectionOption.username,
       role: connectionOption.role,
     });
     const refreshTokenKey = buildCacheKey({
       tokenType: CacheTokenType.OAUTH_REFRESH_TOKEN,
       oauthIdpUrl: oauthTokenRequestUrl,
-      snowflakeHost: connectionOption.host,
+      snowflakeHost: connectionOption.accessUrl,
       username: connectionOption.username,
       role: connectionOption.role,
     });

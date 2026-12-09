@@ -32,17 +32,18 @@ describe('Oauth Refresh token for Autorization Code', function () {
       oauthTokenRequestUrl: `http://127.0.0.1:${port}/oauth/token-request`,
       clientStoreTemporaryCredential: true,
     };
+    const snowflakeUrl = `http://${connectionOptionAuthorizationCode.host}:${port}`;
     accessTokenKey = buildCacheKey({
       tokenType: CacheTokenType.OAUTH_ACCESS_TOKEN,
       oauthIdpUrl: connectionOptionAuthorizationCode.oauthTokenRequestUrl,
-      snowflakeHost: connectionOptionAuthorizationCode.host,
+      snowflakeHost: snowflakeUrl,
       username: connectionOptionAuthorizationCode.username,
       role: connectionOptionAuthorizationCode.role,
     });
     refreshTokenKey = buildCacheKey({
       tokenType: CacheTokenType.OAUTH_REFRESH_TOKEN,
       oauthIdpUrl: connectionOptionAuthorizationCode.oauthTokenRequestUrl,
-      snowflakeHost: connectionOptionAuthorizationCode.host,
+      snowflakeHost: snowflakeUrl,
       username: connectionOptionAuthorizationCode.username,
       role: connectionOptionAuthorizationCode.role,
     });

@@ -105,7 +105,7 @@ describe('External browser authentication tests', function () {
     };
     const idTokenKey = buildCacheKey({
       tokenType: CacheTokenType.ID_TOKEN,
-      snowflakeHost: connectionOption.host,
+      snowflakeHost: connectionOption.accessUrl,
       username: connectionOption.username,
     });
 

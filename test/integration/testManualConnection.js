@@ -45,7 +45,7 @@ if (process.env.RUN_MANUAL_TESTS_ONLY === 'true') {
       const connectionOption = { ...connOption.MFA, passcode: null, clientRequestMFAToken: true };
       const key = buildCacheKey({
         tokenType: CacheTokenType.MFA_TOKEN,
-        snowflakeHost: connectionOption.host,
+        snowflakeHost: connectionOption.accessUrl,
         username: connectionOption.username,
       });
       const defaultCredentialManager = new JsonCredentialManager();

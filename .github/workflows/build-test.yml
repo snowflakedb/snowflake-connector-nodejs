@@ -81,6 +81,13 @@ jobs:
           CLOUD_PROVIDER: ${{ matrix.cloud }}
         run: /opt/homebrew/bin/bash ./ci/test_mac.sh
 
+      - name: Upload coverage artifact
+        if: ${{ !cancelled() && github.repository_owner != 'snowflakedb' }}
+        uses: ./.github/actions/upload-coverage-artifact
+        with:
+          name: mac-${{ matrix.cloud }}-${{ matrix.nodeVersion.label }}
+          path: coverage/lcov.info
+
   test-windows:
     needs: build
     name: Tests on Windows (${{ matrix.cloud }}, ${{ matrix.nodeVersion.label }})
@@ -188,6 +195,13 @@ jobs:
           NODEJS_PRIVATE_KEY_SECRET: ${{ secrets.NODEJS_PRIVATE_KEY_SECRET }}
           CLOUD_PROVIDER: ${{ matrix.cloud }}
         run: ./ci/test_ubuntu.sh
+
+      - name: Upload coverage artifact
+        if: ${{ !cancelled() && github.repository_owner != 'snowflakedb' }}
+        uses: ./.github/actions/upload-coverage-artifact
+        with:
+          name: ubuntu-${{ matrix.cloud }}-${{ matrix.nodeVersion.label }}
+          path: coverage/lcov.info
 
   test-bun:
     needs: build

@@ -2,6 +2,10 @@
 
 ## Upcoming Release
 
+- TBA
+
+## 3.5.0
+
 Changes:
 
 - Changed the token cache key format to match other Snowflake drivers. Tokens cached by versions 3.2.0 to 3.4.1 (ID token, MFA token, OAuth access and refresh tokens) are not reused, so users have to authenticate once more after upgrading
@@ -10,7 +14,7 @@ Bugfixes:
 
 - Fixed `PUT` and `GET` on S3 stages unintentionally using the S3 endpoint from AWS SDK settings (`AWS_USE_FIPS_ENDPOINT`, `AWS_USE_DUALSTACK_ENDPOINT`, `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_S3` and their AWS config file forms) instead of the one Snowflake points to
 - Fixed statement and connection callbacks receiving `null` instead of `undefined` as `err` on success, which contradicted the `SnowflakeError | undefined` TypeScript typing
-- Fixed token cache key collisions in rare connection setups, where a token cached for one connection could be reused by another
+- Fixed connections to the same Snowflake host on different ports (for example set by the `port` option or in `accessUrl`) sharing cached tokens
 
 ## 3.4.1
 

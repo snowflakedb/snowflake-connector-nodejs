@@ -1,10 +1,11 @@
 import assert from 'assert';
+import sinon from 'sinon';
 import { WireMockRestClient } from 'wiremock-rest-client';
 import { runWireMockAsync, addWireMockMappingsFromFile } from '../../wiremockRunner';
 import axios from 'axios';
 import { PENDING_AUTHS } from '../../../lib/authentication/auth_coordinator';
 import { WIP_ConnectionOptions } from '../../../lib/connection/types';
-import { getFreePort } from '../../../lib/util';
+import { getFreePort, sleep } from '../../../lib/util';
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const snowflake = require('../../../lib/snowflake').default;
@@ -39,13 +40,29 @@ async function createConnectionsUsingPool(connectionOptions: WIP_ConnectionOptio
 describe('Pool auth coordination', function () {
   let wiremock: WireMockRestClient;
   let port: number;
+  let pendingAuthsGetSpy: sinon.SinonSpy;
+
+  // The mocked browser answers in a few milliseconds. Each connection runs async steps
+  // before auth, and on slow machines (often Windows CI) one connection can finish auth
+  // before the others ask the coordinator. A real browser login takes seconds, so the
+  // mocked browser waits until every pooled connection has asked the coordinator.
+  async function waitForAllConnectionsToReachAuth() {
+    while (pendingAuthsGetSpy.callCount < POOL_SIZE) {
+      await sleep(10);
+    }
+  }
 
   before(async function () {
     port = await getFreePort();
     wiremock = await runWireMockAsync(port);
   });
 
+  beforeEach(function () {
+    pendingAuthsGetSpy = sinon.spy(PENDING_AUTHS, 'get');
+  });
+
   afterEach(async function () {
+    sinon.restore();
     PENDING_AUTHS.clear();
     await wiremock.mappings.resetAllMappings();
   });
@@ -63,8 +80,9 @@ describe('Pool auth coordination', function () {
         accessUrl: `http://127.0.0.1:${port}`,
         authenticator: 'EXTERNALBROWSER',
         disableConsoleLogin: false,
-        openExternalBrowserCallback: (loginUrl: string) => {
+        openExternalBrowserCallback: async (loginUrl: string) => {
           browserOpenCount++;
+          await waitForAllConnectionsToReachAuth();
           const url = new URL(loginUrl);
           const callbackPort = url.searchParams.get('browser_mode_redirect_port');
           return axios.get(`http://127.0.0.1:${callbackPort}/?token=test-token`).catch(() => {});
@@ -123,8 +141,9 @@ describe('Pool auth coordination', function () {
       let browserOpenCount = 0;
       const connectionOptions = {
         ...baseConnectionOptions,
-        openExternalBrowserCallback: (urlString: string) => {
+        openExternalBrowserCallback: async (urlString: string) => {
           browserOpenCount++;
+          await waitForAllConnectionsToReachAuth();
           const authUrl = new URL(urlString);
           const url = `${authUrl.searchParams.get('redirect_uri')}?code=test-code&state=${authUrl.searchParams.get('state')}`;
           return axios.get(url);
